@@ -1,0 +1,317 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Bayu & Anti - 31 Desember 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Great Vibes, Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Tone.js for gentle Javanese Pentatonic (Pelog/Slendro) ambient music -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sogan: {
+                            950: '#1A0F0A', // Coklat sangat tua (Latar utama)
+                            900: '#261710', // Coklat kayu jati tua
+                            800: '#3B2418', // Coklat sogan gelap
+                            700: '#543524', // Coklat sogan hangat
+                            600: '#734B34', // Coklat terakota lembut
+                        },
+                        emas: {
+                            100: '#FBF5E6', // Krem gading
+                            200: '#F3E5C2', // Krem keemasan
+                            300: '#E5C88B', // Emas lembut
+                            400: '#D4AF37', // Emas klasik
+                            500: '#B8860B', // Emas tua
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Batik Kawung SVG Pattern Overlay */
+        .bg-batik-kawung {
+            background-color: #1A0F0A;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23D4AF37' stroke-width='0.75' stroke-opacity='0.11'%3E%3Ccircle cx='30' cy='30' r='28'/%3E%3Cpath d='M30 2 C42 14, 42 46, 30 58 C18 46, 18 14, 30 2 Z'/%3E%3Cpath d='M2 30 C14 18, 46 18, 58 30 C46 42, 14 42, 2 30 Z'/%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .bg-batik-parang {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40' stroke='%23D4AF37' stroke-width='0.6' stroke-opacity='0.08' fill='none'/%3E%3C/svg%3E");
+        }
+
+        /* Ornamental Gold Border Frame */
+        .jawa-card {
+            background: linear-gradient(145deg, rgba(38, 23, 16, 0.94), rgba(26, 15, 10, 0.98));
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(212, 175, 55, 0.06);
+        }
+
+        /* Arch Frame for Couple Photos */
+        .arch-frame {
+            border-radius: 9999px 9999px 1.25rem 1.25rem;
+            border: 2px solid #D4AF37;
+            padding: 6px;
+            background: linear-gradient(180deg, rgba(212,175,55,0.25) 0%, rgba(38,23,16,0.4) 100%);
+        }
+
+        .arch-frame img {
+            border-radius: 9999px 9999px 1rem 1rem;
+        }
+
+        /* Custom Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 10s linear infinite;
+        }
+
+        /* Reveal on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1A0F0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #734B34;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="bg-batik-kawung text-emas-100 font-sans antialiased overflow-x-hidden selection:bg-emas-400 selection:text-sogan-950">
+
+    <!-- =====================================================================
+         COVER / AMPLOP UNDANGAN (FULLSCREEN OVERLAY)
+    ====================================================================== -->
+    <div id="invitation-cover" class="fixed inset-0 z-50 flex items-center justify-center bg-sogan-950 transition-all duration-1000 ease-in-out overflow-y-auto">
+        <!-- Background Photo with Warm Brown Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="IMG-20261129-WA0009.jpg" alt="Bayu & Anti" class="w-full h-full object-cover object-top opacity-35 scale-105" onerror="this.src='https://placehold.co/800x1200/261710/D4AF37?text=Bayu+%26+Anti'">
+            <div class="absolute inset-0 bg-gradient-to-b from-sogan-950/85 via-sogan-950/65 to-sogan-950"></div>
+        </div>
+
+        <!-- Cover Content -->
+        <div class="relative z-10 max-w-md w-full mx-4 my-8 p-7 sm:p-9 rounded-3xl jawa-card text-center flex flex-col items-center">
+            <!-- Gunungan Wayang SVG Ornament -->
+            <div class="w-16 h-20 mb-3 text-emas-400 animate-float">
+                <svg viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-[0_4px_10px_rgba(212,175,55,0.4)]">
+                    <path d="M50 4C35 28 12 58 14 95C15 110 26 118 50 118C74 118 85 110 86 95C88 58 65 28 50 4Z" stroke="currentColor" stroke-width="2.5" fill="rgba(212,175,55,0.08)"/>
+                    <path d="M50 14C39 34 22 60 24 92C25 104 33 110 50 110C67 110 75 104 76 92C78 60 61 34 50 14Z" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <path d="M50 28V110M32 72C40 65 60 65 68 72M28 88C40 80 60 80 72 88M38 54C44 48 56 48 62 54" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <rect x="42" y="118" width="16" height="8" rx="2" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <p class="uppercase tracking-[0.28em] text-xs text-emas-300 font-medium mb-2">Pawiwahan Ageng</p>
+            <h1 class="font-script text-5xl sm:text-6xl text-emas-400 my-1 drop-shadow-md">Bayu &amp; Anti</h1>
+            <p class="font-serif italic text-base text-emas-200/90 mb-5">Kamis, 31 Desember 2026</p>
+
+            <!-- Photo Preview Thumbnail -->
+            <div class="w-32 h-40 arch-frame mb-5 shadow-xl overflow-hidden">
+                <img src="IMG-20261129-WA0001.jpg" alt="Mempelai Bayu dan Anti" class="w-full h-full object-cover object-top" onerror="this.src='https://placehold.co/400x500/3B2418/E5C88B?text=Bayu+%26+Anti'">
+            </div>
+
+            <!-- Guest Name Box -->
+            <div class="w-full bg-sogan-950/75 border border-emas-400/30 rounded-2xl py-3 px-4 mb-6">
+                <p class="text-xs text-emas-200/75 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+                <p id="guest-name-display" class="font-serif text-lg sm:text-xl font-semibold text-emas-300 tracking-wide">Tamu Undangan</p>
+            </div>
+
+            <!-- Open Invitation Button -->
+            <button onclick="openInvitation()" class="group relative inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-emas-500 via-emas-400 to-emas-500 text-sogan-950 font-semibold text-sm tracking-wide shadow-[0_8px_25px_rgba(212,175,55,0.4)] hover:shadow-[0_10px_30px_rgba(212,175,55,0.65)] active:scale-95 transition-all duration-300 cursor-pointer">
+                <i class="fa-solid fa-envelope-open-text text-base transition-transform group-hover:-translate-y-0.5"></i>
+                <span>Buka Undangan</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         FLOATING AUDIO CONTROLLER & BOTTOM NAVIGATION
+    ====================================================================== -->
+    <button id="music-toggle-btn" onclick="toggleMusic()" aria-label="Putar atau Hentikan Musik" class="fixed top-4 right-4 z-40 w-11 h-11 rounded-full bg-sogan-900/90 border border-emas-400/50 text-emas-400 shadow-lg flex items-center justify-center hover:bg-sogan-800 transition-all">
+        <i id="music-icon" class="fa-solid fa-compact-disc text-xl animate-spin-slow"></i>
+    </button>
+
+    <!-- Floating Bottom Nav -->
+    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-sogan-900/90 backdrop-blur-md border border-emas-400/35 px-4 py-2.5 rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.75)] flex items-center gap-5 sm:gap-7 text-emas-300 text-xs">
+        <a href="#hero" class="flex flex-col items-center gap-1 hover:text-emas-400 transition">
+            <i class="fa-solid fa-house text-sm"></i>
+            <span class="hidden sm:inline">Beranda</span>
+        </a>
+        <a href="#mempelai" class="flex flex-col items-center gap-1 hover:text-emas-400 transition">
+            <i class="fa-solid fa-heart text-sm"></i>
+            <span class="hidden sm:inline">Mempelai</span>
+        </a>
+        <a href="#acara" class="flex flex-col items-center gap-1 hover:text-emas-400 transition">
+            <i class="fa-solid fa-calendar-check text-sm"></i>
+            <span class="hidden sm:inline">Acara</span>
+        </a>
+        <a href="#galeri" class="flex flex-col items-center gap-1 hover:text-emas-400 transition">
+            <i class="fa-solid fa-images text-sm"></i>
+            <span class="hidden sm:inline">Galeri</span>
+        </a>
+        <a href="#ucapan" class="flex flex-col items-center gap-1 hover:text-emas-400 transition">
+            <i class="fa-solid fa-comment-dots text-sm"></i>
+            <span class="hidden sm:inline">Ucapan</span>
+        </a>
+    </nav>
+
+    <!-- =====================================================================
+         MAIN CONTENT WRAPPER
+    ====================================================================== -->
+    <main id="main-content" class="relative pb-24">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center px-4 py-16 overflow-hidden">
+            <!-- Hero Background Image -->
+            <div class="absolute inset-0 z-0">
+                <img src="IMG-20261129-WA0008.jpg" alt="Bayu & Anti Hero" class="w-full h-full object-cover object-top opacity-30" onerror="this.src='https://placehold.co/1200x1600/1A0F0A/D4AF37?text=Bayu+%26+Anti'">
+                <div class="absolute inset-0 bg-gradient-to-b from-sogan-950/70 via-sogan-950/60 to-sogan-950"></div>
+            </div>
+
+            <div class="relative z-10 max-w-2xl w-full text-center flex flex-col items-center">
+                <!-- Javanese Ornamental Header -->
+                <div class="flex items-center gap-3 text-emas-400 mb-3">
+                    <span class="h-[1px] w-10 sm:w-16 bg-gradient-to-r from-transparent to-emas-400"></span>
+                    <span class="uppercase tracking-[0.3em] text-xs font-medium">The Wedding Of</span>
+                    <span class="h-[1px] w-10 sm:w-16 bg-gradient-to-l from-transparent to-emas-400"></span>
+                </div>
+
+                <h1 class="font-script text-6xl sm:text-7xl md:text-8xl text-emas-400 drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)] my-2">
+                    Bayu &amp; Anti
+                </h1>
+
+                <!-- Featured Hero Arch Photo -->
+                <div class="w-60 sm:w-72 h-80 sm:h-96 arch-frame my-6 shadow-[0_20px_50px_rgba(0,0,0,0.8)] overflow-hidden relative group">
+                    <img src="IMG-20261129-WA0009.jpg" alt="Bayu Apriyaga & Anti Haryanti" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/600x800/261710/D4AF37?text=Bayu+%26+Anti'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-sogan-950/60 via-transparent to-transparent"></div>
+                </div>
+
+                <p class="font-serif text-lg sm:text-xl text-emas-200 tracking-wide mb-6">
+                    Kamis, 31 Desember 2026 &bull; Pemalang, Jawa Tengah
+                </p>
+
+                <!-- Countdown Timer -->
+                <div id="countdown-box" class="grid grid-cols-4 gap-2.5 sm:gap-4 w-full max-w-md mb-8">
+                    <div class="jawa-card rounded-2xl py-3 px-2">
+                        <span id="days" class="block font-serif text-2xl sm:text-3xl font-bold text-emas-400">00</span>
+                        <span class="text-[11px] uppercase tracking-wider text-emas-200/80">Hari</span>
+                    </div>
+                    <div class="jawa-card rounded-2xl py-3 px-2">
+                        <span id="hours" class="block font-serif text-2xl sm:text-3xl font-bold text-emas-400">00</span>
+                        <span class="text-[11px] uppercase tracking-wider text-emas-200/80">Jam</span>
+                    </div>
+                    <div class="jawa-card rounded-2xl py-3 px-2">
+                        <span id="minutes" class="block font-serif text-2xl sm:text-3xl font-bold text-emas-400">00</span>
+                        <span class="text-[11px] uppercase tracking-wider text-emas-200/80">Menit</span>
+                    </div>
+                    <div class="jawa-card rounded-2xl py-3 px-2">
+                        <span id="seconds" class="block font-serif text-2xl sm:text-3xl font-bold text-emas-400">00</span>
+                        <span class="text-[11px] uppercase tracking-wider text-emas-200/80">Detik</span>
+                    </div>
+                </div>
+
+                <!-- Save to Google Calendar -->
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Bayu+%26+Anti&dates=20261231T060000Z/20261231T100000Z&details=Akad+Nikah+dan+Resepsi+Pernikahan+Bayu+Apriyaga+%26+Anti+Haryanti&location=Gg.+Jalak+RT.02+RW.02+Desa+Kramat+Kec.+Pemalang+Kab.+Pemalang+Jawa+Tengah" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-emas-400/60 bg-sogan-900/80 text-emas-300 text-xs sm:text-sm hover:bg-emas-400 hover:text-sogan-950 transition-all duration-300">
+                    <i class="fa-regular fa-calendar-plus"></i>
+                    <span>Simpan Tanggal di Kalender</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. AYAT SUCI & SALAM PEMBUKA -->
+        <section class="py-14 px-4">
+            <div class="max-w-3xl mx-auto jawa-card bg-batik-parang rounded-3xl p-7 sm:p-10 text-center reveal">
+                <!-- Bismillah Calligraphy / Text -->
+                <p class="font-serif text-2xl sm:text-3xl text-emas-400 mb-3">»ˆ”˙„ˆ «··Û¯Âˆ «·—Û¯Õ˙„Û‰ˆ «·—Û¯ÕˆÌ„</p>
+                <p class="font-serif italic text-lg sm:text-xl text-emas-300 mb-4">Assalamuíalaikum Warahmatullahi Wabarakatuh</p>
+                <p class="text-sm sm:text-base text-emas-100/85 leading-relaxed mb-6">
+                    Maha Suci Allah SWT yang telah menciptakan makhluk-Nya berpasang-pasangan. Dengan memohon rahmat dan ridho-Nya, kami bermaksud menyelenggarakan acara pernikahan putra-putri kami:
+                </p>
+
+                <div class="border-t border-b border-emas-400/25 py-5 my-4">
+                    <p class="font-serif italic text-base sm:text-lg text-emas-200 leading-relaxed">
+                        ìDan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.î
+                    </p>
+                    <p class="mt-2 text-xs uppercase tracking-widest text-emas-400 font-semibold">ó QS. Ar-Rum: 21 ó</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PROFIL MEMPELAI (GROOM & BRIDE) -->
+        <section id="mempelai" class="py-14 px-4">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12 reveal">
+                    <p class="uppercase tracking-[0.25em] text-xs text-emas-400 mb-2">Mempelai Berbahagia</p>
+                    <h2 class="font-script text-4xl sm:text-5xl text-emas-300">Calon Pengantin</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 items-stretch">
+                    <!-- Mempelai Pria: Bayu -->
+                    <div class="jawa-card rounded-3xl p-7 sm:p-9 text-center flex flex-col items-center reveal">
+                        <div class="w-48 sm:w-56 h-64 sm:h-72 arch-frame mb-6 overflow-hidden shadow-lg">
+                            <img src="IMG-20261129-WA0007.jpg" alt="Bayu Apriyaga" class="w-full h-full object-cover object-top" onerror="this.src='https://placehold.co/450x600/3B2418/E5C88B?text=Bayu+Apriyaga'">
+                        </div>
+                        <span class="px-3.5 py-1 rounded-full bg-emas-400/15 border border-emas-400/30 text-emas-300 text-xs uppercase tracking-widest mb-3">Mempelai Pria</span>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-emas-400 mb-1">Bayu Apriyaga</h3>
+                        <p class="font-script text-2xl text-emas-200 mb-4">(Bayu)</p>
+                        <div class="w-16 h-[1px] bg-emas-400/40 mb-4"></div>
+                        <p class="text-xs sm:text-sm text-emas-200/80 leading-relaxed">
+                            Putra dari pasangan<br>
+                            <strong class="text-emas-100 font-semibold text-sm sm:text-base">Bapak Suwakiyo</strong> &amp; <strong class="text-emas-100 font-semibold text-sm sm:text-base">Ibu Kusmirah</strong>
+                        </p>
+                    </div>
+
+                    <!-- Mempelai Wanita: Anti -->
+                    <div class="jawa-card rounded-3xl p-7 sm:p-9 text-center flex flex-col items-center reveal">
+                        <div class="w-48 sm:w-56 h-64 sm:h-72 arch-frame mb-6 overflow-hidden shadow-lg">
+                            <img src="IMG-20261129-WA0000.jpg" alt="Anti Haryanti" class="w-full h-full object-cover object-top" onerror="this.src='https://placehold.co/450x600/3B2418/E5C88B?text=Anti+Haryanti'">
+                        </div>
+                        <span class="px-3.5 py-1 rounded-full bg-emas-400/15 border border-emas-400/30 text-emas-300 text-xs uppercase tracking-widest mb-3">Mempelai Wanita</span>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-emas-400 mb-1">Anti Haryanti</h3>
+                        <p class="font-script text-2xl text-emas-200 mb-4">(Anti)</p>
+                        <div class="w-16 h-[1px] bg-emas-400/40 mb-4"></div>
+                        <p class="text-xs sm:text-sm text-emas-200/80 leading-relaxed">
+              
